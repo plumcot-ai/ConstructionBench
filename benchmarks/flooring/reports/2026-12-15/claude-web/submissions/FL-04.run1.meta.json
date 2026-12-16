@@ -1,0 +1,6 @@
+{
+ "model": "Claude Sonnet 5.5 (claude.ai, medium thinking)",
+ "date": "2026-12-09",
+ "ui": "claude.ai web chat",
+ "system": "claude-web"
+}

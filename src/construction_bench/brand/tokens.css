@@ -1,0 +1,308 @@
+/* VENDORED from rayleigh web/src/plumcot/tokens.css (2026-10-27); see README.md here. Do not edit. */
+
+/* The dot and motion lengths the components read off <html>. No other system uses these names. */
+:root {
+  --dot-outline: 1.2px;
+  --dot-field: 1.5px;
+  --dot-unit: 2px;
+  --dot-marker: 3px;
+  --pitch-outline: 2px;
+  --pitch-field: 4px;
+  --pitch-row: 6px;
+  --pitch-band: 3px;
+  --grid-pitch: 24px;
+  --grid-pitch-fine: 8px;
+  --duration-instant: 70ms;
+  --duration-quick: 140ms;
+  --duration-slow: 280ms;
+  --duration-breath: 3200ms;
+  --duration-settle: 420ms;
+  --duration-draw: 360ms;
+  --stroke-thin: 1px;
+  --stroke-medium: 1.4px;
+  --fade-edge: 24px;
+  --fade-near: 72px;
+  --fade-far: 110px;
+}
+/* Day — the default, and what an unset data-theme shows. */
+:root, :root[data-theme="light"] {
+  --ground: #f7f7f9;
+  --ground-raised: #ffffff;
+  --ground-sunken: #f0f0f3;
+  --ground-float: #ffffff;
+  --ground-inverse: #0b0c10;
+  --ink: #0b0c10;
+  --ink-2: #474a52;
+  --ink-3: #5b5e66;
+  --on-inverse: #f7f7f8;
+  --fill: #0b0c1008;
+  --fill-hover: #0b0c100e;
+  --fill-active: #0b0c1017;
+  --fill-stripe: #0b0c1004;
+  --line: #e9eaee;
+  --line-strong: #c6c8ce;
+  --line-control: #80838b;
+  --line-grid: #ebecef;
+  --signal: #6b1530;
+  --signal-glow: #a84a66;
+  --signal-on-inverse: var(--signal-glow);
+  --signal-soft: #f4e7ea;
+  --on-signal: #ffffff;
+  --primary: #6b1530;
+  --primary-hover: #5a1128;
+  --primary-active: #4a0e21;
+  --primary-soft: #f4e7ea;
+  --on-primary: #ffffff;
+  --primary-on-inverse: #c46a82;
+  --ok: #19733f;
+  --ok-soft: #e6f4ec;
+  --warn: #8c5c00;
+  --warn-soft: #fbf3dc;
+  --danger: #c2321e;
+  --danger-soft: #fdeae6;
+  --plan: var(--line-control);
+  --tolerance: var(--ground-sunken);
+  --link: var(--ink);
+  --focus: var(--ink);
+  --ramp-1: var(--ground-sunken);
+  --ramp-2: var(--line-strong);
+  --ramp-3: var(--line-control);
+  --ramp-4: var(--ink-2);
+  --ramp-5: var(--ink);
+  --ramp-agent-1: var(--signal-soft);
+  --ramp-agent-2: #e7c6ce;
+  --ramp-agent-3: #c98c9b;
+  --ramp-agent-4: var(--signal-glow);
+  --ramp-agent-5: var(--signal);
+  --shadow-float: 0 0 0 1px #dfe0e5;
+  --focus-ring: 0 0 0 2px #f2f2f4, 0 0 0 3.5px #0b0c10;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-full: 9999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+  --dot-outline: 1.2px;
+  --dot-field: 1.5px;
+  --dot-unit: 2px;
+  --dot-marker: 3px;
+  --pitch-outline: 2px;
+  --pitch-field: 4px;
+  --pitch-row: 6px;
+  --pitch-band: 3px;
+  --grid-pitch: 24px;
+  --grid-pitch-fine: 8px;
+  --duration-instant: 70ms;
+  --duration-quick: 140ms;
+  --duration-slow: 280ms;
+  --duration-breath: 3200ms;
+  --duration-settle: 420ms;
+  --duration-draw: 360ms;
+  --stroke-thin: 1px;
+  --stroke-medium: 1.4px;
+  --fade-edge: 24px;
+  --fade-near: 72px;
+  --fade-far: 110px;
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --text-display-xl: 400 72px/72px var(--font-serif);
+  --text-display: 400 40px/44px var(--font-serif);
+  --text-title: 500 26px/32px var(--font-serif);
+  --text-heading: 500 18px/24px var(--font-serif);
+  --text-body: 400 15px/22px var(--font-serif);
+  --text-body-strong: 600 15px/22px var(--font-serif);
+  --text-small: 400 13px/18px var(--font-serif);
+  --text-label: 500 13px/16px var(--font-serif);
+  --text-control: 500 14px/20px var(--font-serif);
+  --text-control-sm: 500 13px/18px var(--font-serif);
+  --text-numeral-xl: 200 72px/72px var(--font-serif);
+  --text-numeral: 300 48px/48px var(--font-serif);
+  --text-numeral-sm: 300 26px/30px var(--font-serif);
+  --text-data: 400 13px/18px var(--font-mono);
+  --text-data-sm: 400 11px/16px var(--font-mono);
+  --text-readout: 400 12px/18px var(--font-mono);
+}
+/* Night */
+:root[data-theme="dark"] {
+  --ground: #0e0f13;
+  --ground-raised: #181a20;
+  --ground-sunken: #22252c;
+  --ground-float: #262930;
+  --ground-inverse: #eceef2;
+  --ink: #eceef2;
+  --ink-2: #b4b7bf;
+  --ink-3: #9a9ea7;
+  --on-inverse: #0e0f13;
+  --fill: #eceef20f;
+  --fill-hover: #eceef217;
+  --fill-active: #eceef229;
+  --fill-stripe: #eceef209;
+  --line: #2c2f37;
+  --line-strong: #3c4048;
+  --line-control: #737780;
+  --line-grid: #1a1c21;
+  --signal: #df8a99;
+  --signal-glow: #f5b7c2;
+  --signal-on-inverse: #6b1530;
+  --signal-soft: #2a161b;
+  --on-signal: #0e0f13;
+  --primary: #df8a99;
+  --primary-hover: #e89eab;
+  --primary-active: #f0b3bd;
+  --primary-soft: #2a161b;
+  --on-primary: #0e0f13;
+  --primary-on-inverse: #6b1530;
+  --ok: #5fca8c;
+  --ok-soft: #11271b;
+  --warn: #e2b45a;
+  --warn-soft: #2a2212;
+  --danger: #ff7b67;
+  --danger-soft: #301612;
+  --ramp-agent-2: #47202a;
+  --ramp-agent-3: #86404e;
+  --shadow-float: 0 0 0 1px #3c4048;
+  --focus-ring: 0 0 0 2px #0e0f13, 0 0 0 3.5px #eceef2;
+}
+.ds-display-xl {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  line-height: 72px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+.ds-display {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.ds-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.ds-heading {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.ds-body {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ds-body-strong {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ds-small {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ds-label {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ds-control {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ds-control-sm {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ds-numeral-xl {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  line-height: 72px;
+  font-weight: 200;
+  letter-spacing: -0.03em;
+}
+.ds-numeral {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  line-height: 48px;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+.ds-numeral-sm {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.ds-data {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ds-data-sm {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.ds-readout {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("./fonts/Newsreader-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("./fonts/Newsreader-VariableItalic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fragment Mono";
+  src: url("./fonts/FragmentMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

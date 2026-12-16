@@ -1,0 +1,11 @@
+{
+ "name": "Concrete Bench",
+ "cli": "cbench",
+ "project_prefix": "CN",
+ "t5_match": "object_box",
+ "t7_require_markup": true,
+ "t7_backing_tau_ft": 2.0,
+ "systems": {
+  "plumcot": "plumcot"
+ }
+}

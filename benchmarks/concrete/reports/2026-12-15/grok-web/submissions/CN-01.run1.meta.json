@@ -1,0 +1,6 @@
+{
+ "model": "Grok (grok.com, Expert mode: Grok 4.7 per xAI's release notes)",
+ "ui": "grok.com (Expert mode)",
+ "scored_as": "0 (no run)",
+ "system": "grok-web"
+}
