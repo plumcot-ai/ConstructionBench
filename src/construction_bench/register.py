@@ -68,9 +68,26 @@ def save(d: dict) -> None:
     tmp.replace(p)
 
 
-def ask(inp=input, out=None) -> tuple[str, str | None] | None:
+def _reader(out):
+    """Ask on `out`, where the message is, and read the answer from stdin. Not `input()`: it writes its prompt to
+    stdout, which a caller may be capturing (scripts/reproduce.py does), and the run then waits on a question nobody
+    can see."""
+
+    def read(prompt: str) -> str:
+        out.write(prompt)
+        out.flush()
+        line = sys.stdin.readline()
+        if not line:
+            raise EOFError
+        return line.rstrip("\r\n")
+
+    return read
+
+
+def ask(inp=None, out=None) -> tuple[str, str | None] | None:
     """The prompt: an email (asked again until it looks like one, three tries) and an optional company."""
     out = out or sys.stderr
+    inp = inp or _reader(out)
     print(MESSAGE, file=out)
     try:
         for _ in range(3):
@@ -100,7 +117,7 @@ def send(d: dict) -> bool:
         return False
 
 
-def ensure(*, interactive: bool | None = None, inp=input, out=None) -> bool:
+def ensure(*, interactive: bool | None = None, inp=None, out=None) -> bool:
     """Before a score: True when this machine is signed up (or now is), False when no email could be had."""
     out = out or sys.stderr
     d = load()

@@ -58,6 +58,24 @@ def test_first_run_asks_once_stores_and_sends_only_the_sign_up(fresh, capsys):
     assert len(sent) == 1
 
 
+def test_the_prompts_show_even_when_the_scorer_output_is_captured(fresh, monkeypatch, capsys):
+    """scripts/reproduce.py captures the scorer's stdout: the prompts go where the message goes (stderr), so a person
+    sees "Email: " and "Company (optional): " and never waits on a question they cannot see."""
+    import contextlib
+    import io
+
+    stored, _, _ = fresh
+    monkeypatch.setattr(register.sys, "stdin", io.StringIO("ana@builder.example\nBuilder Co\n"))
+    hidden = io.StringIO()
+    with contextlib.redirect_stdout(hidden):
+        assert register.ensure(interactive=True)
+    err = capsys.readouterr().err
+    assert "Email: " in err and "Company (optional): " in err and hidden.getvalue() == ""
+    assert err.index(register.MESSAGE) < err.index("Email: ") < err.index("Company (optional): ") < err.index("Thanks")
+    d = json.loads(stored.read_text())
+    assert d["email"] == "ana@builder.example" and d["company"] == "Builder Co"
+
+
 def test_a_bad_email_is_asked_again_and_company_is_optional(fresh):
     stored, sent, _ = fresh
     assert register.ensure(interactive=True, inp=answers("nope", "ana@builder.example", ""))
