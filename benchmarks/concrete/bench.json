@@ -1,5 +1,5 @@
 {
- "name": "Concrete Bench",
+ "name": "ConcreteBench",
  "cli": "cbench",
  "project_prefix": "CN",
  "t5_match": "object_box",

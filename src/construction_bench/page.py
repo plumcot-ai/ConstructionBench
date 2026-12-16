@@ -3,7 +3,7 @@
 A fixed template, written by `cbench score`, `cbench html` and `cbench compare-page`; nothing is edited by hand. Top
 down: the overall score, the eight task scores with their raw counts, the projects, then collapsed detail. Every
 number comes from `report.json` and its `summary` (`overall.py`). A page is one self-contained file: the brand tokens,
-the Newsreader font (base64 @font-face) and the Plumcot mark (inline SVG) are embedded, so it works offline and as an
+the Newsreader font (base64 @font-face) and the PlumcotAI mark (inline SVG) are embedded, so it works offline and as an
 e-mail attachment. Light and dark follow the viewer's `prefers-color-scheme` or an explicit `data-theme`.
 """
 
@@ -38,7 +38,7 @@ def e(x: object) -> str:
 
 @cache
 def _css_brand(fonts: tuple[tuple[str, str, str], ...] = (NEWSREADER,)) -> str:
-    """The Plumcot tokens with the given fonts embedded. Light is the bare :root; the Night values apply both under
+    """The PlumcotAI tokens with the given fonts embedded. Light is the bare :root; the Night values apply both under
     `prefers-color-scheme: dark` (unless data-theme="light") and under :root[data-theme="dark"] (in tokens.css)."""
     tokens = (BRAND / "tokens.css").read_text()
     tokens = re.sub(r"@font-face\s*\{.*?\}", "", tokens, flags=re.S)  # fonts are embedded below
@@ -60,11 +60,11 @@ def _css_brand(fonts: tuple[tuple[str, str, str], ...] = (NEWSREADER,)) -> str:
 
 @cache
 def logo_svg() -> str:
-    """The Plumcot mark, inline; its two fills follow the theme (ink and signal)."""
+    """The PlumcotAI mark, inline; its two fills follow the theme (ink and signal)."""
     svg = (BRAND / "logos" / "plumcot-mark.svg").read_text()
     svg = re.sub(r'\s(xmlns|width|height)="[^"]*"', "", svg, count=3)
     svg = svg.replace('fill="#0b0c10"', 'class="mk-ink"').replace('fill="#660033"', 'class="mk-sig"')
-    return svg.replace("<svg", '<svg class="logo" role="img" aria-label="Plumcot"', 1)
+    return svg.replace("<svg", '<svg class="logo" role="img" aria-label="PlumcotAI"', 1)
 
 
 def font_notice(fonts: tuple[tuple[str, str, str], ...] = (NEWSREADER,)) -> str:
@@ -549,7 +549,7 @@ def _duration(s: float | None) -> str:
 
 
 def _ops(rep: dict, bench: Bench) -> str:
-    """Run cost and time; left out where the benchmark's settings say so (`show_ops`: Utilities Bench)."""
+    """Run cost and time; left out where the benchmark's settings say so (`show_ops`: UtilitiesBench)."""
     d = rep["pooled"]["tasks"].get("ops") or {}
     if not bench.show_ops or d.get("status") != "scored":
         return ""
@@ -703,7 +703,7 @@ def _cmp_notes(reps: list[dict]) -> list[str]:
 def render_compare(
     reps: list[dict], generated: str, history: list[dict] | None = None, names: dict[str, str] | None = None
 ) -> str:
-    """Every system in one matrix, best overall first; the best on record and Plumcot's best labelled. `history`
+    """Every system in one matrix, best overall first; the best on record and PlumcotAI's best labelled. `history`
     (results/leaderboard.json) supplies each system's scoring date and organisation. With `names` ({system: label},
     the published page: 2026-12-09): the systems in the order given, each column its label only."""
     version = reps[0]["scorer_version"] if reps else "0.1.0"

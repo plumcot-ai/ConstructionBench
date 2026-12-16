@@ -15,7 +15,7 @@ def test_site_builds_with_a_column_per_system_and_every_trade():
     html = mod.build()
     latest = json.loads((ROOT / "benchmarks/LATEST.json").read_text())["trades"]
     labels = list(dict.fromkeys(lab for tr in latest for lab in tr["systems"]))
-    assert labels[:2] == ["Plumcot", "Claude web"] and html.count('<th class="sys">') == len(labels)
+    assert labels[:2] == ["PlumcotAI", "Claude web"] and html.count('<th class="sys">') == len(labels)
     assert all(f'<th class="sys">{lab}</th>' in html for lab in labels)
     not_run = sum(1 for tr in latest for lab in labels if lab not in tr["systems"])
     assert html.count("not run on this trade") >= not_run  # a dash and this line, never a made-up 0

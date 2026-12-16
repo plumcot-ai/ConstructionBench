@@ -18,7 +18,7 @@ from .tasks import TASKS
 
 FILE = "leaderboard.json"
 CATEGORIES = {"takeoff": "Takeoff"}  # category id -> row label, in table order
-TESTED, BEST, PLUMCOT = "Tested", "Best on record", "Plumcot's best"
+TESTED, BEST, PLUMCOT = "Tested", "Best on record", "PlumcotAI's best"
 
 
 def org_for(bench, system: str, explicit: str | None) -> str:
@@ -87,12 +87,12 @@ def rebuild(results: Path) -> list[dict]:
     entries, names = [], set()
     for f in sorted(results.glob("*/report.json")):
         rep = attach_summary(json.loads(f.read_text()), f.parent)
-        names.add(rep.get("benchmark") or "Concrete Bench")
+        names.add(rep.get("benchmark") or "ConcreteBench")
         rep["_dir"] = f.parent.name
         entries.append(entry_from_report(rep, datetime.fromtimestamp(f.stat().st_mtime).isoformat(timespec="seconds")))
     if len(names) > 1:
         raise ValueError(f"{results}: reports from several benchmarks ({', '.join(sorted(names))})")
-    save(results / FILE, entries, names.pop() if names else "Concrete Bench")
+    save(results / FILE, entries, names.pop() if names else "ConcreteBench")
     return entries
 
 
@@ -110,9 +110,9 @@ def matrix_columns(entries: list[dict], tested: str | None = None) -> list[tuple
     """The columns of the benchmark matrix, each with its labels.
 
     With a tested system: the tested system, then the best other system on record (best overall among systems not
-    Plumcot's), then Plumcot's best system, then every other system by overall. A system that is several of these
+    PlumcotAI's), then PlumcotAI's best system, then every other system by overall. A system that is several of these
     is one column carrying every label ("Tested" and "Best on record"). Without one (the compare page): every
-    system by overall, the best and Plumcot's best labelled."""
+    system by overall, the best and PlumcotAI's best labelled."""
     # only entries scored like the reference (the tested system, else the newest entry) are ranked: same scorer
     # version, keys, projects and pack (scorer 0.6.0); the others are left out of the matrix
     ref = next((x for x in entries if x["system"] == tested), None) if tested is not None else (

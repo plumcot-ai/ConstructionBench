@@ -10,7 +10,7 @@ WIDTHS = [10, 52, 10, 18, 14, 16, 48]
 UNIT_WORDS = {"SF": "SF (square feet)", "LF": "LF (feet)", "EA": "EA (count)"}
 
 
-def write_scope_sheet(project: str, projects_dir: Path, out: Path, bench_name: str = "Concrete Bench") -> Path:
+def write_scope_sheet(project: str, projects_dir: Path, out: Path, bench_name: str = "ConcreteBench") -> Path:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 

@@ -1,5 +1,5 @@
 {
- "name": "Flooring Bench",
+ "name": "FlooringBench",
  "cli": "cbench",
  "project_prefix": "FL",
  "t5_match": "object_box",

@@ -21,7 +21,7 @@ def _rows():
         occurrences=[Occurrence(1, (0, 0, 10, 10), "i1"), Occurrence(1, (2000, 2000, 2010, 2010), "i1")],
         instances=[Instance("i2", 1, "polyline", [(0, 100), (50, 100)])],
     )
-    c = ctx(k, bench=by_name("Utilities Bench"))
+    c = ctx(k, bench=by_name("UtilitiesBench"))
     return misses.collect(s, c, score_resolved(s, c))
 
 
@@ -58,7 +58,7 @@ def test_crop_overlay_lands_on_the_drawing_at_every_rotation(rotated_pdf, tmp_pa
 def test_page_without_model(tmp_path):
     rows = _rows()
     path = misses.write_page(
-        tmp_path, "sys", "Utilities Bench",
+        tmp_path, "sys", "UtilitiesBench",
         [{"project": "P", "run": 1, "rows": rows, "dropped": {"Markup": 3}, "sheet_of": lambda p: f"p.{p}",
           "scores": {"Symbols": 50.0}}],
         explained=False,
@@ -92,7 +92,7 @@ def _three_way():
         quantities={"i2": 105.0},
         instances=[Instance("i2", 1, "polyline", [(0, 100), (105, 100)])],
     )
-    c = ctx(k, bench=by_name("Utilities Bench"))
+    c = ctx(k, bench=by_name("UtilitiesBench"))
     return [a, b], c, [score_resolved(a, c), score_resolved(b, c)]
 
 
@@ -129,7 +129,7 @@ def test_multi_page_has_a_toggle_layer_per_system(tmp_path):
                              xf={"x0": 0, "y0": 0, "cw": 600, "ch": 300, "s": 1.5, "rot": 0})  # fmt: skip
     block = {"overall": {"value": 0.5}, "tasks": {"T7": {"status": "scored", "name": "Quantities", "value": 0.4}}}
     path = misses.write_multi_page(
-        tmp_path / "m.html", ["Plumcot agent", "Sonnet web"], "Utilities Bench",
+        tmp_path / "m.html", ["PlumcotAI agent", "Sonnet web"], "UtilitiesBench",
         [{"project": "P", "lines": ls, "sheet_of": lambda p: f"p.{p}", "scores": [0.5, 0.4]}],
         {"pool": ["P"], "pooled": [block, None], "note": "Pooled over P."},
     )  # fmt: skip
@@ -140,14 +140,14 @@ def test_multi_page_has_a_toggle_layer_per_system(tmp_path):
     assert 'data-layer="L3"' not in html and 'data-layer="tags"' in html and ".hide-tags .shot .tag" in html
     assert 'data-on="ov">Overlay' in html and 'data-on="ov" checked' not in html  # side by side is the default
     assert "localStorage.setItem" in html and "try {" in html and "position: sticky" in html
-    assert html.count('class="shotrow"') == len(ls) and ">Plumcot agent, <" not in html
+    assert html.count('class="shotrow"') == len(ls) and ">PlumcotAI agent, <" not in html
     assert '<span class="tagm">Sonnet web</span>' in html  # missed the count line entirely
     assert "50.0%" in html and "40.0%" in html and "Quantities" in html
     assert "<script" in html and "src=" not in html.replace('img src="data:', "")  # one file, nothing fetched
 
 
 def test_tags_are_unique():
-    assert misses._tags(["Plumcot agent", "Sonnet web", "Sonnet wide"]) == ["Gold", "PA", "SW", "SW'"]
+    assert misses._tags(["PlumcotAI agent", "Sonnet web", "Sonnet wide"]) == ["Gold", "PA", "SW", "SW'"]
 
 
 def _sbs_html(tmp_path, view="sbs"):
@@ -157,7 +157,7 @@ def _sbs_html(tmp_path, view="sbs"):
         ln.shot = misses.Row("Line", ln.item, ln.name, 1, "", 0.0, img="data:image/png;base64,QUJD", size=(900, 800),
                              xf={"x0": 0, "y0": 0, "cw": 600, "ch": 533, "s": 1.5, "rot": 0})  # fmt: skip
     path = misses.write_multi_page(
-        tmp_path / "m.html", ["Plumcot agent", "Sonnet web"], "Utilities Bench",
+        tmp_path / "m.html", ["PlumcotAI agent", "Sonnet web"], "UtilitiesBench",
         [{"project": "P", "lines": ls, "sheet_of": lambda p: f"p.{p}", "scores": [0.5, 0.4]}],
         {"pool": ["P"], "pooled": [None, None], "note": ""}, view=view,
     )  # fmt: skip
@@ -172,13 +172,13 @@ def test_side_by_side_panels_one_layer_each(tmp_path):
     assert len(rows) == len(ls)
     for row in rows:
         figs = re.findall(r'<figure class="pan P(\d)">(.*?)</figure>', row)
-        assert [int(i) for i, _ in figs] == [0, 1, 2]  # Gold | Plumcot agent | Sonnet web, in the given order
+        assert [int(i) for i, _ in figs] == [0, 1, 2]  # Gold | PlumcotAI agent | Sonnet web, in the given order
         for i, f in figs:
             assert re.findall(r'class="lay L(\d)"', f) == [i]  # only that layer's marks
             assert f.count('<figcaption class="ph">') == 1 and f.count('<p class="pq') == 1
             assert f.count('<use class="im" href="#im') == 1  # the shared crop, not a copy
         caps = [re.search(r'<figcaption class="ph"><i class="sw"></i>(.*?)</figcaption>', f).group(1) for _, f in figs]
-        assert caps == ["Gold (estimator)", "Plumcot agent", "Sonnet web"]
+        assert caps == ["Gold (estimator)", "PlumcotAI agent", "Sonnet web"]
     assert html.count("data:image/png;base64,QUJD") == len(ls)  # each crop inlined once, shared by its panels
     pipe = rows[[ln.item for ln in ls].index("i2")]
     qs = re.findall(r'<p class="pq[^"]*">(.*?)</p>', pipe)

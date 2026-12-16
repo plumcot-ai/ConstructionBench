@@ -1,5 +1,5 @@
 {
- "name": "Drywall Bench",
+ "name": "DrywallBench",
  "cli": "cbench",
  "project_prefix": "DW",
  "t5_match": "object_box",

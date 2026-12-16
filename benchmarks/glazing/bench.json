@@ -1,5 +1,5 @@
 {
- "name": "Exterior Glazing Bench",
+ "name": "ExteriorGlazingBench",
  "cli": "cbench",
  "project_prefix": "GZ",
  "t5_match": "object_box",

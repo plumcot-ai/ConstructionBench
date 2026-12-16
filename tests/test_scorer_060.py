@@ -339,8 +339,8 @@ def test_entry_carries_scorer_version_key_digest_and_projects():
 
 
 def test_org_is_explicit_never_guessed_from_the_name():
-    # protects=a system's organisation comes from --org or the bench's `systems` map (#10); fails_when=a Plumcot system
-    # named plumcot is labelled "other", or anyone naming a system "plumcot-x" is labelled Plumcot.
+    # protects=a system's organisation comes from --org or the bench's `systems` map (#10); fails_when=a PlumcotAI
+    # system named plumcot is labelled "other", or anyone naming a system "plumcot-x" is labelled PlumcotAI.
     from construction_bench.bench import load
     from construction_bench.leaderboard import org_of
 
@@ -417,7 +417,7 @@ def test_no_local_home_paths_in_tracked_code():
 
 def test_a_plumcot_like_name_without_org_scores_as_other(tmp_path, isolated):
     # protects=no name-prefix rule is left anywhere in `cbench score` (#10); fails_when=a system named like ours
-    # (plumcot-..., takeoff-agent-...) is labelled Plumcot's without --org or a bench.json systems entry.
+    # (plumcot-..., takeoff-agent-...) is labelled PlumcotAI's without --org or a bench.json systems entry.
     from construction_bench.cli import main
 
     b = _bench_folder(tmp_path)
