@@ -88,8 +88,13 @@ def load_mapping(path: str | Path | None, scope_items: list[dict]) -> dict[str, 
     out: dict[str, str] = {}
     with open(path, newline="", encoding="utf-8-sig") as f:
         for n, row in enumerate(csv.reader(f), 1):
-            if not row or not "".join(row).strip() or row[0].lstrip().startswith("#"):
+            if not row or not "".join(row).strip():
                 continue
+            if row[0].lstrip().startswith("#") and not (
+                len(row) == 2
+                and (row[1].strip().lower() in SPECIAL or row[1].strip() in ids or row[1].strip().upper() in by_no)
+            ):
+                continue  # a comment; "#4 rebar,i07" is an answer
             if len(row) < 2:
                 raise MappingError(f"{path}:{n}: expected source_text,item_id, got {row!r}")
             src, target = row[0], row[1].strip()

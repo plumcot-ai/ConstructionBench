@@ -16,7 +16,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-from . import bytrade, leaderboard, register
+from . import bytrade, checks, leaderboard, register
 from . import views as view_groups
 from .aggregate import Results, compare, extra_runs
 from .bench import DEFAULT, Bench, available, detect
@@ -65,6 +65,7 @@ def _read_reply(path: Path) -> str:
 
 
 def cmd_validate(a: argparse.Namespace) -> int:
+    checks.file_there(Path(a.submission))
     text = _read_reply(Path(a.submission))
     try:
         raw, sub, pages = prepare(text, a.project, a.pack, a.projects_dir, a.data_dir)
@@ -174,12 +175,17 @@ def key_digest(keys_dir: Path, projects_dir: Path, projects: list[str]) -> str:
 def cmd_score(a: argparse.Namespace) -> int:
     bench: Bench = a.bench_obj
     sub_dir = _in_bench(a, Path(a.submissions), "submissions")
+    if not sub_dir.is_dir():
+        named = Path(a.submissions)
+        folder = a.base / "submissions" / named if len(named.parts) == 1 else named
+        checks.system_dir(folder, a.submissions, bench.slug)
     system = a.system or sub_dir.name
     out = Path(a.out or a.base / "results" / system)
     runs = find_runs(sub_dir, bench)
     if not runs:
-        print(f"error: no {bench.project_prefix}-*.run<k>.json files in {sub_dir}")
-        return 2
+        raise checks.UserError(
+            f"There is nothing to score in {sub_dir}. It needs files named like {bench.project_prefix}-01.run1.json."
+        )
     keys, results = {}, {}
     notes: list[str] = []
     trade_res: bytrade.TradeResults = {}
@@ -552,18 +558,32 @@ def cmd_intake_key(a: argparse.Namespace) -> int:
 
 
 def cmd_intake_submission(a: argparse.Namespace) -> int:
+    from zipfile import BadZipFile
+
+    from openpyxl.utils.exceptions import InvalidFileException
+    from pypdf.errors import DependencyError, FileNotDecryptedError, PdfReadError
+
     from .intake import intake_submission
     from .intake.match import MappingError
 
+    file = Path(a.file)
+    checks.system_name(a.system)
+    if a.run < 1:
+        raise checks.UserError("--run starts at 1. Use: --run 1")
+    checks.takeoff_file(file)
     out_dir = Path(a.submissions) / a.system
     mapping = a.mapping or out_dir / f"{a.project}.mapping.csv"
     try:
-        sub, page = intake_submission(
-            a.project, a.projects_dir, Path(a.file), a.system, a.run, mapping, a.unmatched, a.sheet
-        )
+        sub, page = intake_submission(a.project, a.projects_dir, file, a.system, a.run, mapping, a.unmatched, a.sheet)
+    except (FileNotDecryptedError, DependencyError) as err:  # a password, or AES "restrictions"
+        raise checks.UserError(f"{file.name} is locked. Save a copy with no password or restrictions.") from err
+    except (BadZipFile, InvalidFileException, PdfReadError) as err:
+        raise checks.unreadable(file) from err
     except (MappingError, ValueError) as err:
         print(f"error: {err}")
         return 2
+    checks.same_project(page["named"], a.project, file)
+    checks.has_takeoff(sub, page, file)
     page["mapping"] = str(mapping)
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{a.project}.run{a.run}.json"
@@ -617,7 +637,7 @@ def _resolve_bench(a: argparse.Namespace) -> None:
 
 
 def main(argv: list[str] | None = None, bench: str | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="cbench", description="Construction Bench scorer (every benchmark)")
+    ap = checks.Parser(prog="cbench", description="Construction Bench scorer (every benchmark)")
     ap.add_argument("--bench", default=bench, choices=available(),
                     help="benchmarks/<slug>; default: the folder you are in, else concrete")  # fmt: skip
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -743,9 +763,15 @@ def main(argv: list[str] | None = None, bench: str | None = None) -> int:
 
     a = ap.parse_args(argv)
     _resolve_bench(a)
-    if a.cmd == "score" and not register.ensure():  # the one-time email (register.py)
+    try:
+        if isinstance(getattr(a, "project", None), str):
+            a.project = checks.project(a.project, a.projects_dir, a.bench_obj.slug)
+        if a.cmd == "score" and not register.ensure():  # the one-time email (register.py)
+            return 2
+        return a.fn(a)
+    except checks.UserError as err:
+        print(f"error: {err}")
         return 2
-    return a.fn(a)
 
 
 def main_utilities(argv: list[str] | None = None) -> int:

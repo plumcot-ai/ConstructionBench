@@ -139,6 +139,8 @@ def test_matching_rules(tmp_path):
     mp.write_text("source_text,item_id\nSaw cut,extra\nPCC PAVEMENT 9 INCH,60\n")
     m2 = Matcher(SCOPE, load_mapping(mp, SCOPE))
     assert m2.match("saw  cut").item == "extra" and m2.match("PCC pavement 9 inch").item == "i05"
+    mp.write_text("# a comment, with a comma\n#4 rebar @ 12 in,i01\n#5 bar,ignore\n")  # a bar size is not a comment
+    assert load_mapping(mp, SCOPE) == {"#4 rebar @ 12 in": "i01", "#5 bar": "ignore"}
     mp.write_text("Saw cut,i99\n")
     with pytest.raises(ValueError):
         load_mapping(mp, SCOPE)
@@ -268,6 +270,22 @@ def test_intake_submission_pdf(bench):
     sub = json.loads((bench / "submissions/y/CN-77.run1.json").read_text())
     assert sub["coords"] == "pdf_pt" and sub["quantities"]["i04"] == 2 and sub["quantities"]["i03"] == 855
     assert len(sub["occurrences"]) == 2 and sub["extras"] == []
+
+
+def test_markups_with_no_subject_can_be_answered(bench):
+    w = PdfWriter()
+    w.add_blank_page(612, 792)
+    w.add_annotation(0, _annot("/Polygon", Rect=[100, 600, 200, 700], Contents="50 sf",
+                               Vertices=[100, 700, 200, 700, 200, 600, 100, 600]))  # fmt: skip
+    w.write(bench / "n.pdf")
+    args = ["intake", "submission", "n.pdf", "--project", P, "--system", "z", "--run", "1"]
+    assert main(args) == 0
+    sub = json.loads((bench / "submissions/z/CN-77.run1.json").read_text())
+    assert sub["quantities"] == {} and sub["meta"]["intake"]["held"][0]["description"] == "(no subject)"
+    (bench / "submissions/z/CN-77.mapping.csv").write_text("(no subject),i01\n")
+    assert main(args) == 0
+    sub = json.loads((bench / "submissions/z/CN-77.run1.json").read_text())
+    assert sub["quantities"] == {"i01": 50} and sub["meta"]["intake"]["held"] == []
 
 
 # --------------------------------------------------------------------------- report labels
