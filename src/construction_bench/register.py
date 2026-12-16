@@ -1,7 +1,7 @@
 """The one-time email before the first score on a machine.
 
-Construction Bench is free; the scorer asks for an email (company optional) once per machine, keeps it in
-`~/.config/construction-bench/registration.json` and shares the email and the company with Plumcot AI. Nothing else
+ConstructionBench is free; the scorer asks for an email (company optional) once per machine, keeps it in
+`~/.config/construction-bench/registration.json` and shares the email and the company with PlumcotAI. Nothing else
 is ever sent: nothing about the machine, the benchmark or the version, and no plans, submissions or scores. A failed
 send never stops a run.
 
@@ -25,11 +25,11 @@ REGISTER_URL = "https://plumcot.ai/api/public/bench/register"
 TIMEOUT_S = 5.0
 
 MESSAGE = (
-    "Construction Bench by Plumcot AI is free and open source. To run the scorer, please share your email. No spam. "
+    "ConstructionBench by PlumcotAI is free and open source. To run the scorer, please share your email. No spam. "
     "Your plans, submissions and scores never leave your machine."
 )
 NEEDS_EMAIL = (
-    "Construction Bench asks for an email once per machine before the first score. This run is not "
+    "ConstructionBench asks for an email once per machine before the first score. This run is not "
     "interactive: set CBENCH_EMAIL (and optionally CBENCH_COMPANY) in the environment and run it again."
 )
 _TRIED: set[str] = set()  # sign-ups already tried by this process (reproduce.py scores ten times)

@@ -1,4 +1,4 @@
-# Contributing to Construction Bench
+# Contributing to ConstructionBench
 
 Issues and pull requests from anyone are welcome. Every change to the scorer or the gold is reviewed in the open.
 

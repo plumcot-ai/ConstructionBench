@@ -1,6 +1,6 @@
 # Contributors
 
-Thank you to everyone who has helped build Construction Bench. To add your name, open a pull request that adds a
+Thank you to everyone who has helped build ConstructionBench. To add your name, open a pull request that adds a
 line here along with your first contribution. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 | Name | GitHub | Contact |
